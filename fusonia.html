@@ -193,7 +193,8 @@ Object.assign(IT,{
 'a ritual triangle of paw prints':'un triangolo rituale di impronte','a ring of cold metal ordered by "E and A"':'un anello di metallo freddo ordinato da "E e A"','two smiling cats with matching scarves':'due gatti sorridenti con sciarpe uguali','a blacksmith afraid of a ring':'un fabbro spaventato da un anello','a Fellowship that decides who is worthy':'una Fratellanza che decide chi è degno',
 '. This is bigger than Trinsa. Take my letter to King Whisker in Baffopoli and tell him what you have found. I will keep the harbour calm.':". Questa storia è più grande di Trinsa. Porta la mia lettera a Re Baffo, a Baffopoli, e raccontagli quello che hai scoperto. Io terrò calmo il porto."
 });
-function t(s){return(LANG==='it'&&IT[s]!==undefined)?IT[s]:s}
+const EN_LABELS={"altra cosa":"something else","fusa":"purring","Lente":"the Lens","Merito":"Merit","nota":"the note","apritemi":"open me","Esche":"Baits","Scatola":"Box","Palla":"Ball","Piramide":"Pyramid","allineamento":"alignment","Gattaiola Nera":"Black Gate","liberarlo":"how to free you","Gatto del Tempo":"Time Cat","Giudice Zanna":"Judge Zanna","Sorella Mollica":"Sister Mollica","Dottor Stoppino":"Doctor Stoppino","Archimaga Pupilla":"Archmage Pupilla","Bibliotecaria Velo":"Librarian Velo","Maestra Fusa":"Teacher Fusa","Studente Ronzolo":"Student Ronzolo","Capitan Unghia":"Captain Unghia","Gattacio il Carrettiere":"Gattacio the Carter","Usciere Nocciola":"Usher Nocciola","Baffuto il Testimone":"Baffuto the Witness"};
+function t(s){return LANG==='it'?(Object.hasOwn(IT,s)?IT[s]:s):(Object.hasOwn(EN_LABELS,s)?EN_LABELS[s]:s)}
 
 /* ================= AUDIO ================= */
 const A={ctx:null,master:null,mus:null,sfx:null,on:true,track:null,step:0,next:0,timer:null,tense:false,drone:null,voice:null};
@@ -1533,7 +1534,7 @@ function useInt(o){
    else showText(o.text);return}
   if(o.once==='conduits4'){
    const cbase='Three metal conduits come down the wall and vanish into the floor. Each carries a small sign: a musical note, a bowl, a cat flap.';
-   const csuf=' On the third conduit, someone has scratched a word you know: APRITEMI. The metal has not forgotten it.';
+   const csuf=' On the third conduit, someone has scratched a word you know: OPEN ME. The metal has not forgotten it.';
    if(!S.flags.a4conduits){S.flags.a4conduits=true;SFX.voiceHum();
     chainText(t(cbase)+(S.known.has('cat-flap')?t(csuf):''),()=>{chainText(t('They breathe out of step: three slow notes, never together. In the beat when all three fall silent, the room seems to listen.'),()=>showKeys())})}
    else showText(t(cbase)+(S.known.has('cat-flap')?t(csuf):''));return}
@@ -1798,7 +1799,7 @@ function openPanel(w){
 function useKibble(){const it=S.items.find(i=>i.id==='kibble');if(!it)return;if(S.hp>=S.maxhp){toast('Already at full health.');return}it.n--;if(it.n<=0)S.items.splice(S.items.indexOf(it),1);S.hp=Math.min(S.maxhp,S.hp+4);SFX.pick();openPanel('inv')}
 let drag=null;
 function startDrag(ev,id){
-  ev.preventDefault();drag={id,el:document.createElement('div')};drag.el.className='ghost';drag.el.textContent=ITEMS[id].name;document.body.appendChild(drag.el);moveDrag(ev);
+  ev.preventDefault();drag={id,el:document.createElement('div')};drag.el.className='ghost';drag.el.textContent=t(ITEMS[id].name);document.body.appendChild(drag.el);moveDrag(ev);
   addEventListener('pointermove',moveDrag);addEventListener('pointerup',endDrag,{once:true});
 }
 function moveDrag(ev){if(drag){drag.el.style.left=ev.clientX+'px';drag.el.style.top=ev.clientY+'px'}}
@@ -2637,7 +2638,7 @@ NPCS.push(
      return {t:'He shakes his head, hard. Someone told him that speaking would make him unworthy.',choice:[['Ask gently',()=>{S.flags.zannaCold=true;addClue('testimony');chainText(t('You sit on the floor of the cell and wait a long time. Then, in crumbs: "Two smiling cats. A sack. One note." He curls up, exhausted. The court will not like this.'),()=>showKeys())}],['Leave him be',()=>startText(t('You leave him to his bowl and his fear.'),()=>showKeys())]]}}},
   extra:()=>['testimony']},
  {id:'stoppino',map:'lumin',x:9.5,y:8.8,name:'Dottor Stoppino',look:{c:'#a898b8',a:'#8878a0',hat:'#4a3a5a'},
-  greet:()=>'Closed! The academy is closed! A stonatura epidemic, very contagious, not dangerous, goodbye!',
+  greet:()=>'Closed! The academy is closed! An epidemic of off-key purrs, very contagious, not dangerous, goodbye!',
   topics:{
    name:()=>'Dottor Stoppino, assistant of the Archimaga. A very temporary position, I hope.',
    job:()=>'I keep the students calm and the doors closed. Both are slipping.',
@@ -3087,7 +3088,7 @@ Object.assign(IT,{
 'He shakes his head, hard. Someone told him that speaking would make him unworthy.':'Scuote la testa, forte. Qualcuno gli ha detto che parlare lo avrebbe reso indegno.',
 'You sit on the floor of the cell and wait a long time. Then, in crumbs: "Two smiling cats. A sack. One note." He curls up, exhausted. The court will not like this.':'Ti siedi sul pavimento della cella e aspetti a lungo. Poi, a briciole: "Due gatti sorridenti. Un sacco. Una nota." Si raggomitola, sfinito. Al tribunale non piacerà.',
 'You leave him to his bowl and his fear.':'Lo lasci alla sua ciotola e alla sua paura.',
-'Closed! The academy is closed! A stonatura epidemic, very contagious, not dangerous, goodbye!':'Chiuso! L\'accademia è chiusa! Un\'epidemia di stonatura, contagiosissima, non pericolosa, arrivederci!',
+'Closed! The academy is closed! An epidemic of off-key purrs, very contagious, not dangerous, goodbye!':'Chiuso! L\'accademia è chiusa! Un\'epidemia di stonatura, contagiosissima, non pericolosa, arrivederci!',
 'Dottor Stoppino, assistant of the Archimaga. A very temporary position, I hope.':'Dottor Stoppino, assistente dell\'Archimaga. Un incarico molto temporaneo, spero.',
 'I keep the students calm and the doors closed. Both are slipping.':'Tengo calmi gli studenti e chiuse le porte. Tutte e due stanno scivolando.',
 'The court mage? The same! His purr went sideways in spring, ours in autumn. The Archimaga says the fault is not in our throats but under our paws. She listens to it with the Lens, up in the dome. Tell her I sent you. Tell her gently.':'Il mago di corte? Uguale! A lui la fusa è uscita storta in primavera, a noi in autunno. L\'Archimaga dice che la colpa non è nelle gole ma sotto le zampe. Lei lo ascolta con la Lente, su nella cupola. Dille che ti mando io. Dille piano.',
@@ -3346,18 +3347,18 @@ function drawTap(){
 NPCS.push({id:'tempo',map:'!',x:SOTTO_TEMPO.x,y:SOTTO_TEMPO.y,name:'Time Cat',look:{c:'#d8d0b8',a:'#b8ac90',robe:'#4a4458'},
  greet:()=>S.flags.a4mark?'The thread remembers. So do I.':'You found the empty beat. Nobody finds the empty beat. I did, once. That is why I am here.',
  topics:{
-  name:()=>'The Time Cat, though the name is a joke I tell myself: I keep the time for a place that has none. I cannot leave. The Palla holds me like a note in a cage.',
+  name:()=>'The Time Cat, though the name is a joke I tell myself: I keep the time for a place that has none. I cannot leave. The Ball holds me like a note in a cage.',
   job:()=>'I listen to the conduits and I wait. Waiting is most of my work. The rest is remembering.',
-  Esche:()=>({t:'Three Baits, three snares for the Chosen. The Scatola: it speaks with the Voice, and the medallions learn its step. The Palla: it traps who is dear to you, and loops the cat flaps into circles. The Piramide: it bends the purrs, and mages go mad keeping the tune.',learn:['Master','allineamento']}),
-  Scatola:()=>'The Scatola transmits the Voice. Every bowl that hums, every medallion that warms your chest: it is the Scatola, repeating what it is told.',
-  Palla:()=>'The Palla is a prison for one. It closes on whoever is most precious to the Master\'s guest, and the cat flaps begin to loop. I know its seams: I was sewn inside.',
-  Piramide:()=>'The Piramide bends the purr. A purr is a true thing; bend it, and the cat bends with it. Mages resist longest. That is why they go mad first.',
+  Esche:()=>({t:'Three Baits, three snares for the Chosen. The Box: it speaks with the Voice, and the medallions learn its step. The Ball: it traps who is dear to you, and loops the cat flaps into circles. The Pyramid: it bends the purrs, and mages go mad keeping the tune.',learn:['Master','allineamento']}),
+  Scatola:()=>'The Box transmits the Voice. Every bowl that hums, every medallion that warms your chest: it is the Box, repeating what it is told.',
+  Palla:()=>'The Ball is a prison for one. It closes on whoever is most precious to the Master\'s guest, and the cat flaps begin to loop. I know its seams: I was sewn inside.',
+  Piramide:()=>'The Pyramid bends the purr. A purr is a true thing; bend it, and the cat bends with it. Mages resist longest. That is why they go mad first.',
   Master:()=>'He collects cats the way children collect medals: not for what they are, for how they shine on him. His face? I never looked. That was my first cowardice.',
   allineamento:()=>({t:'At the alignment, the three Baits face the same dark star, and the Gate can open. The conduits were built to sing it awake: one note, one bowl, one flap.',learn:['Gattaiola Nera']}),
   'Gattaiola Nera':()=>'The Black Gate: a ring of black rock where every cat flap arrives, if you push far enough. The Master built his doorway on it.',
   liberarlo:()=>{
-    if(!S.items.find(i=>i.id==='foglio'))return 'There is one way, and it is the Palla. Find me the load sheet first: the conduits remember what they carried, and the sheet remembers where.';
-    const reply='You free me only by finding the Palla. And your thread can mark the roads the load sheet forgot.';
+    if(!S.items.find(i=>i.id==='foglio'))return 'There is one way, and it is the Ball. Find me the load sheet first: the conduits remember what they carried, and the sheet remembers where.';
+    const reply='You free me only by finding the Ball. And your thread can mark the roads the load sheet forgot.';
     return S.flags.a4mark?reply:{t:reply,after:()=>a4markScene()}}
  },
  extra:()=>['Esche','Scatola','Palla','Piramide','Master','allineamento','Gattaiola Nera','liberarlo'].filter(x=>S.known.has(x)),
@@ -3416,7 +3417,7 @@ function drawMap(){
   px('#d8c69a',0,0,W,H);
   for(let i=0;i<240;i++)px(i%3?'#cbb888':'#e2d2a8',hash(i,7)*W,hash(i,9)*H,2,2);
   px('#8a6f45',4,4,W-8,2);px('#8a6f45',4,H-6,W-8,2);px('#8a6f45',4,4,2,H-8);px('#8a6f45',W-6,4,2,H-8);
-  cx.fillStyle='#5a4426';cx.font='bold 10px monospace';cx.fillText(t('FUSONIA'),W/2-26,18);
+  cx.fillStyle='#5a4426';cx.font='bold 10px monospace';const heading=LANG==='it'?'FUSONIA':'PURRTANNIA';cx.fillText(heading,(W-cx.measureText(heading).width)/2,18);
   cx.font='6px monospace';
   const node=id=>FMAP.find(n=>n.id===id),nx=n=>n.x*W,ny=n=>n.y*H;
   for(const [a,b] of FSEG){const A2=node(a),B2=node(b);if(!mapSeen(A2)||!mapSeen(B2))continue;dashed(nx(A2),ny(A2),nx(B2),ny(B2),'#7a6240',1)}
@@ -3476,7 +3477,7 @@ Object.assign(IT,{
 'The bowl slides aside with a stone sigh. Under it, an iron ring set in the floor, and under the ring, a stair spiraling down, narrow as a secret.':'La ciotola scivola di lato con un sospiro di pietra. Sotto c\'è un anello di ferro incassato nel pavimento, e sotto l\'anello una scala a chiocciola che scende nel buio, stretta come un segreto.',
 'A stair goes down under the Bowl Hall.':'Una scala scende sotto la Sala della Ciotola.',
 'Three metal conduits come down the wall and vanish into the floor. Each carries a small sign: a musical note, a bowl, a cat flap.':'Tre condotti di metallo scendono lungo la parete e spariscono nel pavimento. Ognuno porta inciso un piccolo simbolo: una nota musicale, una ciotola, una gattaiola.',
-' On the third conduit, someone has scratched a word you know: APRITEMI. The metal has not forgotten it.':' Sul terzo condotto, qualcuno ha graffiato una parola che conosci: APRITEMI. Il metallo non l\'ha dimenticata.',
+' On the third conduit, someone has scratched a word you know: OPEN ME. The metal has not forgotten it.':' Sul terzo condotto, qualcuno ha graffiato una parola che conosci: APRITEMI. Il metallo non l\'ha dimenticata.',
 'They breathe out of step: three slow notes, never together. In the beat when all three fall silent, the room seems to listen.':'Respirano fuori tempo: tre note lente, mai insieme. Nel battito in cui tutte e tre tacciono, la stanza sembra ascoltare.',
 'A load sheet, folded four times, in a courier\'s neat paw: "Delivery: one whole ring. Testing: at the alignment." The destination line is torn away.':'Un foglio di carico, piegato in quattro e vergato con la calligrafia ordinata di un corriere: «Consegna: un anello intero. Collaudo: all\'allineamento.» La riga della destinazione è strappata via.',
 'Taken: torn load sheet.':'Preso: foglio di carico strappato.',
@@ -3502,17 +3503,17 @@ Object.assign(IT,{
 'Lilli tips the bowl with one paw. The water is still moving, although nothing has touched it for a hundred years. It spills, and the hall is finally, honestly silent.':'Lilli rovescia la ciotola con un colpo di zampa. L\'acqua si muove ancora, anche se niente la tocca da cent\'anni. Poi si versa sul pavimento, e la sala è finalmente, onestamente silenziosa.',
 'You found the empty beat. Nobody finds the empty beat. I did, once. That is why I am here.':'Hai trovato il battito vuoto. Nessuno trova il battito vuoto. Io l\'ho trovato, una volta. Ecco perché sono qui.',
 'The thread remembers. So do I.':'Il filo ricorda. Anch\'io.',
-'The Time Cat, though the name is a joke I tell myself: I keep the time for a place that has none. I cannot leave. The Palla holds me like a note in a cage.':'Il Gatto del Tempo, anche se il nome è uno scherzo che mi racconto: tengo il tempo per un luogo che non ne ha. Non posso andarmene. La Palla mi tiene come una nota in una gabbia.',
+'The Time Cat, though the name is a joke I tell myself: I keep the time for a place that has none. I cannot leave. The Ball holds me like a note in a cage.':'Il Gatto del Tempo, anche se il nome è uno scherzo che mi racconto: tengo il tempo per un luogo che non ne ha. Non posso andarmene. La Palla mi tiene come una nota in una gabbia.',
 'I listen to the conduits and I wait. Waiting is most of my work. The rest is remembering.':'Ascolto i condotti e aspetto. Aspettare è la maggior parte del mio lavoro. Il resto è ricordare.',
-'Three Baits, three snares for the Chosen. The Scatola: it speaks with the Voice, and the medallions learn its step. The Palla: it traps who is dear to you, and loops the cat flaps into circles. The Piramide: it bends the purrs, and mages go mad keeping the tune.':'Tre Esche, tre trappole per il Prescelto. La Scatola: parla con la Voce, e i medaglioni ne imparano la cadenza. La Palla: intrappola chi ti è caro e avvolge le gattaiole in cerchi. La Piramide: piega le fusa, e i maghi impazziscono nel tentativo di tenere la nota.',
-'The Scatola transmits the Voice. Every bowl that hums, every medallion that warms your chest: it is the Scatola, repeating what it is told.':'La Scatola trasmette la Voce. Ogni ciotola che ronza, ogni medaglione che ti scalda il petto: è la Scatola, che ripete ciò che le viene detto.',
-'The Palla is a prison for one. It closes on whoever is most precious to the Master\'s guest, and the cat flaps begin to loop. I know its seams: I was sewn inside.':'La Palla è una prigione fatta per uno solo. Si chiude su chi è più prezioso per l\'ospite del Master, e le gattaiole cominciano a girare in tondo. Conosco le sue cuciture: sono stato cucito dentro.',
-'The Piramide bends the purr. A purr is a true thing; bend it, and the cat bends with it. Mages resist longest. That is why they go mad first.':'La Piramide piega le fusa. Una fusa è una cosa vera; piegala, e il gatto si piega con lei. I maghi resistono più a lungo. Ecco perché impazziscono per primi.',
+'Three Baits, three snares for the Chosen. The Box: it speaks with the Voice, and the medallions learn its step. The Ball: it traps who is dear to you, and loops the cat flaps into circles. The Pyramid: it bends the purrs, and mages go mad keeping the tune.':'Tre Esche, tre trappole per il Prescelto. La Scatola: parla con la Voce, e i medaglioni ne imparano la cadenza. La Palla: intrappola chi ti è caro e avvolge le gattaiole in cerchi. La Piramide: piega le fusa, e i maghi impazziscono nel tentativo di tenere la nota.',
+'The Box transmits the Voice. Every bowl that hums, every medallion that warms your chest: it is the Box, repeating what it is told.':'La Scatola trasmette la Voce. Ogni ciotola che ronza, ogni medaglione che ti scalda il petto: è la Scatola, che ripete ciò che le viene detto.',
+'The Ball is a prison for one. It closes on whoever is most precious to the Master\'s guest, and the cat flaps begin to loop. I know its seams: I was sewn inside.':'La Palla è una prigione fatta per uno solo. Si chiude su chi è più prezioso per l\'ospite del Master, e le gattaiole cominciano a girare in tondo. Conosco le sue cuciture: sono stato cucito dentro.',
+'The Pyramid bends the purr. A purr is a true thing; bend it, and the cat bends with it. Mages resist longest. That is why they go mad first.':'La Piramide piega le fusa. Una fusa è una cosa vera; piegala, e il gatto si piega con lei. I maghi resistono più a lungo. Ecco perché impazziscono per primi.',
 'He collects cats the way children collect medals: not for what they are, for how they shine on him. His face? I never looked. That was my first cowardice.':'Colleziona gatti come i cuccioli collezionano medaglie: non per quello che sono, per come luccicano su di lui. Il suo muso? Non ho mai osato guardarlo. È stata la mia prima vigliaccheria.',
 'At the alignment, the three Baits face the same dark star, and the Gate can open. The conduits were built to sing it awake: one note, one bowl, one flap.':'All\'allineamento, le tre Esche puntano alla stessa stella nera, e il Cancello può aprirsi. I condotti sono stati costruiti per risvegliarlo col canto: una nota, una ciotola, una gattaiola.',
 'The Black Gate: a ring of black rock where every cat flap arrives, if you push far enough. The Master built his doorway on it.':'La Gattaiola Nera: un anello di roccia nera dove arriva ogni gattaiola, se spingi abbastanza a fondo. Il Master ci ha costruito la sua porta.',
-'There is one way, and it is the Palla. Find me the load sheet first: the conduits remember what they carried, and the sheet remembers where.':'C\'è un solo modo, ed è la Palla. Prima portami il foglio di carico: i condotti ricordano cosa hanno portato, e il foglio ricorda dove.',
-'You free me only by finding the Palla. And your thread can mark the roads the load sheet forgot.':'Mi liberi solo trovando la Palla. E il tuo filo può segnare le strade che il foglio di carico ha dimenticato.',
+'There is one way, and it is the Ball. Find me the load sheet first: the conduits remember what they carried, and the sheet remembers where.':'C\'è un solo modo, ed è la Palla. Prima portami il foglio di carico: i condotti ricordano cosa hanno portato, e il foglio ricorda dove.',
+'You free me only by finding the Ball. And your thread can mark the roads the load sheet forgot.':'Mi liberi solo trovando la Palla. E il tuo filo può segnare le strade che il foglio di carico ha dimenticato.',
 'You hold the load sheet flat. The golden thread rises on its own and strikes the paper: three strokes. The first runs from Baffopoli into the thick of Bosco di Tasso. The other two break off and lose themselves in the blank.':'Stendi il foglio di carico. Il filo dorato si alza da solo e batte sulla carta: tre tratti. Il primo corre da Baffopoli fino nel folto del Bosco di Tasso. Gli altri due si interrompono e si perdono nel bianco.',
 'Cosmo ties a knot at the start of the first stroke: "There. A road that remembers itself. And the cat below says: look for the one who keeps silent."':'Cosmo annoda il filo all\'inizio del primo tratto: «Ecco. Una strada che si ricorda di sé. E il gatto laggiù dice: cerca chi tace.»',
 'Lilli ties a knot at the start of the first stroke: "There. A road that remembers itself. And the cat below says: look for the one who keeps silent."':'Lilli annoda il filo all\'inizio del primo tratto: «Ecco. Una strada che si ricorda di sé. E il gatto laggiù dice: cerca chi tace.»',
