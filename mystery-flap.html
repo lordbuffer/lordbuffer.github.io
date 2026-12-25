@@ -1418,7 +1418,7 @@ const B={x:19.5,y:16.9,dir:'down',anim:0,moving:false,speed:3.7,cool:0,stun:0,hp
 let enemies=[],drops=[],fx=[],toastT=0,hintT=0,names={};
 const dlg={open:false,npc:null,txt:'',shown:0,keys:[],t:0};
 
-function loadMap(id,px,py){voStop();
+function loadMap(id,px,py){voStop();chaseAtk=null;
   if(id!=='molo5')V5T.on=false;
   map=MAPS[id];for(const po of map.portals)map.s[po.y*map.w+po.x]=0;PTRAIL.length=0;
   P.x=px;P.y=py;P.path=null;P.pend=null;B.x=px+0.4;B.y=py+0.5;
